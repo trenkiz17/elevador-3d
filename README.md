@@ -1,5 +1,7 @@
 # Simulador de elevador de quatro andares
 
+[Abrir simulador no navegador](https://trenkiz17.github.io/felipe-barbosa/)
+
 Painel em HTML, CSS e JavaScript para estudar filas de chamadas, sensores simulados e atualização de estado. Funciona inteiramente no navegador, sem conexão com uma placa ESP32 ou um motor.
 
 ## Experimente
@@ -10,6 +12,8 @@ Abra [index.html](index.html) no navegador após baixar o projeto. A cabine come
 2. Pressione **4** outra vez. Chamadas repetidas não entram na fila.
 3. Durante o movimento, selecione **OFF**. A animação congela e a fila é limpa.
 4. Selecione **ON**. A cabine volta ao último andar confirmado e aceita novas chamadas.
+
+**Limpar fila** remove apenas as chamadas pendentes e mantém a viagem em curso.
 
 Os botões na tela também funcionam por toque. O painel anuncia a fila para leitores de tela.
 

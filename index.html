@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#04101d">
   <title>Elevador ESP32 — Supervisório</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="script.js?v=2" defer></script>
 </head>
 
 <body>
@@ -20,11 +20,11 @@
         </svg></div>
       <div class="header-copy">
         <h1>Elevador <span>ESP32</span></h1>
-        <p>Controle e monitoramento via Wi-Fi</p>
+        <p>Painel de controle · 4 andares</p>
       </div>
       <div class="connection">
         <div class="wifi-icon" aria-hidden="true">⌁</div><span class="connection-label"><i class="status-dot"></i><span
-            id="connectionText">Modo simulação</span></span>
+            id="connectionText">Simulação local</span></span>
       </div><button type="button" id="powerButton" class="power-button" aria-pressed="true"
         aria-label="Desligar elevador" title="Ligar/desligar elevador"><span class="power-symbol">⏻</span><span
           id="powerLabel">ON</span></button>
@@ -75,7 +75,7 @@
 
       <div class="right-column">
         <article class="panel indicators">
-          <h2>Indicadores</h2>
+          <h2>Sensores</h2>
           <div class="sensor-rows" id="sensorRows">
             <div class="sensor-row" data-sensor="4"><span class="led"></span><span>4º andar</span></div>
             <div class="sensor-row active" data-sensor="3"><span class="led"></span><span>3º andar</span></div>
@@ -87,12 +87,14 @@
           <div class="movement-row" id="upIndicator"><span class="direction-circle">↑</span><span>Subindo</span></div>
           <div class="movement-row" id="downIndicator"><span class="direction-circle">↓</span><span>Descendo</span>
           </div>
+          <div class="queue"><h2>Na fila</h2><strong id="pending">—</strong></div>
         </article>
       </div>
     </section>
 
     <section class="panel call-panel" aria-labelledby="callTitle">
-      <h2 id="callTitle">Chamar andar</h2>
+      <div class="call-heading"><h2 id="callTitle">Chamadas</h2>
+        <button type="button" id="clearQueue" disabled>Limpar fila</button></div>
       <div class="floor-buttons">
         <button type="button" class="floor-button" data-call="1" aria-label="Chamar primeiro andar">1º</button>
         <button type="button" class="floor-button" data-call="2" aria-label="Chamar segundo andar">2º</button>
@@ -101,8 +103,7 @@
       </div>
       <p id="helpText" class="foot-note" aria-live="polite">Selecione o andar desejado para enviar uma chamada.</p>
     </section>
-    <footer><span class="mode-tag">● SIMULAÇÃO LOCAL</span><span>Layout preparado para futura integração com o
-        ESP32</span></footer>
+    <footer><span>Simulador de elevador · Sem ligação com hardware</span><a href="https://github.com/trenkiz17/felipe-barbosa">Código no GitHub ↗</a></footer>
   </main>
 </body>
 

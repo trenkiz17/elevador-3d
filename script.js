@@ -11,6 +11,8 @@ const sensors = [...document.querySelectorAll('[data-sensor]')];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function render() {
+  el('pending').textContent = state.queue.map(floor => floor + 'º').join(' → ') || '—';
+  el('clearQueue').disabled = state.queue.length === 0;
   el('currentFloor').textContent = `${state.floor}º`;
   el('destinationFloor').textContent = state.destination ? `${state.destination}º` : '—';
   el('destinationSuffix').textContent = state.destination ? 'andar' : 'Sem chamada';
@@ -112,4 +114,9 @@ render();
 document.addEventListener('keydown', event => {
   if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
   if (/^[1-4]$/.test(event.key)) requestFloor(Number(event.key));
+});
+
+el('clearQueue').addEventListener('click', () => {
+  state.queue = [];
+  render();
 });
