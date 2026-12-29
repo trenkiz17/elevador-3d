@@ -19,24 +19,33 @@ function render() {
   el('statusIcon').textContent = !state.powered ? '⏻' : state.moving > 0 ? '↑' : state.moving < 0 ? '↓' : '■';
   el('upIndicator').classList.toggle('active', state.moving > 0);
   el('downIndicator').classList.toggle('active', state.moving < 0);
-  sensors.forEach((node) => node.classList.toggle('active', Number(node.dataset.sensor) === state.floor && state.moving === 0));
+  sensors.forEach((node) => node.classList.toggle('active', state.powered && Number(node.dataset.sensor) === state.floor && state.moving === 0));
   floorButtons.forEach((button) => {
     button.disabled = !state.powered;
-    button.classList.toggle('selected', state.powered && (state.destination === Number(button.dataset.call) || state.queue.includes(Number(button.dataset.call))));
+    const floor = Number(button.dataset.call);
+    const selected = state.powered && (state.destination === floor || state.queue.includes(floor));
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
   });
   el('powerButton').classList.toggle('off', !state.powered);
   el('powerButton').setAttribute('aria-pressed', String(state.powered));
   el('powerButton').setAttribute('aria-label', state.powered ? 'Desligar elevador' : 'Ligar elevador');
   el('powerLabel').textContent = state.powered ? 'ON' : 'OFF';
   el('cab').setAttribute('aria-label', `Cabine: referência do ${state.floor}º andar${state.moving ? ', em movimento' : ''}`);
-  el('helpText').textContent = !state.powered ? 'Elevador desligado • chamadas bloqueadas' : state.busy ? `${status} para o ${state.destination}º andar • Chamadas pendentes: ${state.queue.length}` : 'Selecione o andar desejado para enviar uma chamada.';
+  const queue = state.queue.map(floor => floor + 'º').join(' → ');
+  let message = 'Selecione um andar ou use as teclas de 1 a 4.';
+  if (!state.powered) message = 'Simulação desligada • chamadas bloqueadas';
+  else if (state.destination) message = status + ' para o ' + state.destination + 'º andar';
+  else if (state.busy) message = 'Chegada ao ' + state.floor + 'º andar';
+  if (queue) message += ' • Próximos andares: ' + queue;
+  el('helpText').textContent = message;
 }
 
 // Os botões adicionam chamadas a uma fila, preservando solicitações recebidas durante o movimento.
 function requestFloor(floor) {
   if (!state.powered || !Number.isInteger(floor) || floor < 1 || floor > 4) return;
   if (state.destination === floor || state.queue.includes(floor)) return;
-  if (floor === state.floor && !state.busy) return;
+  if (floor === state.floor && !state.moving) return;
   state.queue.push(floor);
   render();
   if (!state.busy) void processQueue();
@@ -61,7 +70,9 @@ function togglePower() {
     // Retorna à última referência confirmada antes de aceitar novas chamadas.
     cab.style.setProperty('--position', state.floor);
     cab.style.bottom = '';
-    requestAnimationFrame(() => { cab.style.transition = ''; });
+    // Confirma a posição antes de reativar a transição.
+    cab.getBoundingClientRect();
+    cab.style.transition = '';
   }
   render();
 }
@@ -97,3 +108,8 @@ async function processQueue() {
 el('powerButton').addEventListener('click', togglePower);
 floorButtons.forEach((button) => button.addEventListener('click', () => requestFloor(Number(button.dataset.call))));
 render();
+
+document.addEventListener('keydown', event => {
+  if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (/^[1-4]$/.test(event.key)) requestFloor(Number(event.key));
+});
