@@ -1,6 +1,6 @@
 # Simulador de elevador de quatro andares
 
-[Abrir simulador no navegador](https://trenkiz17.github.io/felipe-barbosa/)
+[Abrir simulador no navegador](https://trenkiz17.github.io/elevador-3d/)
 
 Painel em HTML, CSS e JavaScript para estudar filas de chamadas, sensores simulados e atualização de estado. Funciona inteiramente no navegador, sem conexão com uma placa ESP32 ou um motor.
 
