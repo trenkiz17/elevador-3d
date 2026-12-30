@@ -45,7 +45,7 @@ h2 { text-transform:uppercase; color:var(--muted); font-size:12px; letter-spacin
 .right-rail { left:85% }
 .cable { width:2px; left:59% }
 .floor-mark { position:absolute; width:100%; bottom:calc((var(--floor) - 1)*25%); height:25%; border-bottom:2px solid #31445a; display:flex; align-items:center; padding-left:8%; color:#b5c6d6; font-size:22px; font-weight:700 }
-.cab { position:absolute; width:44%; left:37%; height:20%; bottom:calc((var(--position) - 1)*25% + 2.5%); border:3px solid var(--aqua); box-shadow:0 0 28px #29e7b632; border-radius:8px; background:#11504f; padding:6px; transition:bottom 1.65s linear }
+.cab { position:absolute; width:44%; left:37%; height:20%; bottom:calc((var(--position) - 1)*25% + 2.5%); border:3px solid var(--aqua); box-shadow:0 0 28px #29e7b632; border-radius:8px; background:#11504f; padding:6px; transition:bottom var(--duration,1700ms) linear }
 .cab-inside { display:flex; gap:3px; height:100% }
 .cab-door { flex:1; background:linear-gradient(120deg,#33b69d,#9ff4d8); border-radius:2px }
 .indicators { height:100%; padding:22px; display:flex; flex-direction:column; justify-content:space-between; gap:10px }
@@ -89,3 +89,28 @@ footer { padding-top:16px; flex-wrap:wrap; font-size:12px }
   .foot-note { font-size:12px }
 }
 @media(prefers-reduced-motion:reduce) { .cab { transition:none } }
+
+.toolbar,.log {display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 18px}
+.toolbar {margin-bottom:14px;background:linear-gradient(100deg,#143247,#101d2c)}
+.toolbar label,#journey,.log p {font-size:14px;color:var(--muted)}
+.toolbar button,.toolbar select,.log button {border-radius:10px;padding:9px 13px;border:1px solid #38526a;background:#192d40;color:white;font:inherit}
+.toolbar button {background:var(--aqua);color:#08202c;font-weight:750}
+#journey {margin-left:auto;color:var(--aqua);font-weight:bold}
+progress {width:18%;height:8px;accent-color:var(--aqua)}
+.cab-inside {overflow:hidden;background:#071824}
+.cab-door {transition:transform .28s ease}
+.open .cab-door-left {transform:translateX(-92%)}
+.open .cab-door-right {transform:translateX(92%)}
+.log {margin-top:14px}
+.log p {margin:0;white-space:pre-wrap}
+.log button {margin-left:auto;font-size:14px}
+#trips {color:var(--aqua)}
+@media(max-width:680px) {
+  .toolbar,.log {padding:10px;gap:9px;font-size:13px}
+  .toolbar {justify-content:space-between;margin-bottom:8px}
+  #journey {margin-left:0;min-width:90px}
+  progress {flex:1;min-width:90px}
+  .log p {order:3;width:100%}
+  .log button {font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.cab-door{transition:none}}

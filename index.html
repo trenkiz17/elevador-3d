@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#04101d">
-  <title>Elevador ESP32 — Supervisório</title>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="script.js?v=2" defer></script>
+  <title>Elevador · Simulador de quatro andares</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 
 <body>
@@ -20,7 +20,7 @@
         </svg></div>
       <div class="header-copy">
         <h1>Elevador <span>ESP32</span></h1>
-        <p>Painel de controle · 4 andares</p>
+        <p>Simulação local · 4 andares</p>
       </div>
       <div class="connection">
         <div class="wifi-icon" aria-hidden="true">⌁</div><span class="connection-label"><i class="status-dot"></i><span
@@ -30,6 +30,12 @@
           id="powerLabel">ON</span></button>
     </header>
 
+    <section class="toolbar panel" aria-label="Controles da simulação">
+      <button type="button" id="demo">▶ Testar rota</button>
+      <label>Velocidade <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      <span id="journey">Parado</span>
+      <progress id="progress" value="0" max="1" aria-label="Percurso entre andares"></progress>
+    </section>
     <section class="main-grid" aria-label="Painel principal do elevador">
       <div class="left-column">
         <article class="panel metric">
@@ -102,6 +108,11 @@
         <button type="button" class="floor-button" data-call="4" aria-label="Chamar quarto andar">4º</button>
       </div>
       <p id="helpText" class="foot-note" aria-live="polite">Selecione o andar desejado para enviar uma chamada.</p>
+    </section>
+    <section class="panel log">
+      <h2>Viagens concluídas <span id="trips">0</span></h2>
+      <p id="recent">Nenhuma viagem nesta sessão.</p>
+      <button id="restart" type="button">Reiniciar simulação</button>
     </section>
     <footer><span>Simulador de elevador · Sem ligação com hardware</span><a href="https://github.com/trenkiz17/felipe-barbosa">Código no GitHub ↗</a></footer>
   </main>

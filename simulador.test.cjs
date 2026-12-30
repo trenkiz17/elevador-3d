@@ -5,7 +5,7 @@ const pending = [];
 const nodes = {};
 const node = id => nodes[id] ??= {
   classList: {toggle() {}}, style: {setProperty() {}},
-  setAttribute() {}, addEventListener() {}, getBoundingClientRect() {}
+  setAttribute() {}, addEventListener(type, handler) { this[type] = handler; }, getBoundingClientRect() {}
 };
 const ctx = vm.createContext({
   document: {getElementById: node, querySelectorAll: () => [],
@@ -29,5 +29,20 @@ async function test() {
   }
   assert.equal(node('currentFloor').textContent, '4º');
   assert.equal(node('statusText').textContent, 'Parado');
+  assert.equal(node('trips').textContent, 1);
+  node('restart').click();
+  node('demo').click();
+  while (pending.length) {
+    pending.shift()();
+    await new Promise(resolve => setImmediate(resolve));
+  }
+  assert.equal(node('trips').textContent, 4);
+  assert.equal(node('currentFloor').textContent, '3º');
+  assert.equal(node('progress').value, 1);
+  node('demo').click();
+  node('restart').click();
+  pending.shift()();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(node('trips').textContent, 0);
 }
 test().catch(error => { console.error(error); process.exitCode = 1; });
